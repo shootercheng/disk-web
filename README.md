@@ -1,5 +1,7 @@
 # disk-web
 
+**Language:** [English](README_EN.md) | 中文
+
 **配套仓库：** [disk](https://github.com/shootercheng/disk) - 用于扫描目录并生成本工具读取的 `scan.txt` 与可选 `advice.json`。
 
 基于 `shootercheng/disk/v3` 扫描产物（`scan.txt` 与可选 `advice.json`）的独立 Go Web 桌面清理工具（Go `1.25.5`，零第三方依赖）。
