@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>disk-web · 磁盘清理控制台</title>
+  <title data-i18n="title">disk-web · 磁盘清理控制台</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -12,77 +12,77 @@
       <div class="brand">
         <div class="logo">D</div>
         <div>
-          <h1>disk-web 磁盘清理控制台</h1>
-          <p class="subtitle" id="metaInfo">正在加载扫描信息...</p>
+          <h1 data-i18n="appTitle">disk-web 磁盘清理控制台</h1>
+          <p class="subtitle" id="metaInfo" data-i18n="loadingMeta">正在加载扫描信息...</p>
         </div>
       </div>
       <div class="header-badges">
-        <span class="pill" id="adviceBadge">AI 建议：检查中</span>
-        <span class="pill" id="llmBadge">LLM 说明：检查中</span>
+        <span class="pill" id="adviceBadge" data-i18n="adviceChecking">AI 建议：检查中</span>
+        <span class="pill" id="llmBadge" data-i18n="llmChecking">LLM 说明：检查中</span>
       </div>
     </header>
 
     <section class="stats-grid">
       <div class="stat-card">
-        <span class="stat-label">总条目</span>
+        <span class="stat-label" data-i18n="statTotal">总条目</span>
         <strong class="stat-value" id="statTotal">0</strong>
       </div>
       <div class="stat-card">
-        <span class="stat-label">待处理</span>
+        <span class="stat-label" data-i18n="statPending">待处理</span>
         <strong class="stat-value text-blue" id="statPending">0</strong>
       </div>
       <div class="stat-card">
-        <span class="stat-label">已删除</span>
+        <span class="stat-label" data-i18n="statDeleted">已删除</span>
         <strong class="stat-value text-muted" id="statDeleted">0</strong>
       </div>
       <div class="stat-card">
-        <span class="stat-label">AI 建议可删</span>
+        <span class="stat-label" data-i18n="statDeleteAdvice">AI 建议可删</span>
         <strong class="stat-value text-green" id="statDeleteAdvice">0</strong>
       </div>
       <div class="stat-card stat-highlight">
-        <span class="stat-label">已选 / 预计释放空间</span>
+        <span class="stat-label" data-i18n="statSelected">已选 / 预计释放空间</span>
         <strong class="stat-value text-red" id="statSelected">0 项 · 0B</strong>
       </div>
     </section>
 
     <section class="toolbar">
       <div class="filters">
-        <input id="searchInput" type="search" placeholder="搜索路径或 AI 理由..." />
-        <select id="typeFilter" aria-label="类型筛选">
-          <option value="all">全部类型</option>
-          <option value="file">文件</option>
-          <option value="folder">文件夹</option>
+        <input id="searchInput" type="search" placeholder="搜索路径或 AI 理由..." data-i18n-placeholder="searchPlaceholder" />
+        <select id="typeFilter" aria-label="类型筛选" data-i18n-aria="filterType">
+          <option value="all" data-i18n="allTypes">全部类型</option>
+          <option value="file" data-i18n="typeFile">文件</option>
+          <option value="folder" data-i18n="typeFolder">文件夹</option>
         </select>
-        <select id="statusFilter" aria-label="状态筛选">
-          <option value="pending" selected>待处理</option>
-          <option value="all">全部状态</option>
-          <option value="deleted">已删除</option>
+        <select id="statusFilter" aria-label="状态筛选" data-i18n-aria="filterStatus">
+          <option value="pending" selected data-i18n="pending">待处理</option>
+          <option value="all" data-i18n="allStatuses">全部状态</option>
+          <option value="deleted" data-i18n="deleted">已删除</option>
         </select>
-        <select id="actionFilter" aria-label="AI 建议筛选">
-          <option value="all">全部建议</option>
-          <option value="delete">建议删除 (delete)</option>
-          <option value="review">需人工复核 (review)</option>
-          <option value="keep">建议保留 (keep)</option>
-          <option value="none">未评估</option>
+        <select id="actionFilter" aria-label="AI 建议筛选" data-i18n-aria="filterAction">
+          <option value="all" data-i18n="allActions">全部建议</option>
+          <option value="delete" data-i18n="actionDelete">建议删除 (delete)</option>
+          <option value="review" data-i18n="actionReview">需人工复核 (review)</option>
+          <option value="keep" data-i18n="actionKeep">建议保留 (keep)</option>
+          <option value="none" data-i18n="notEvaluated">未评估</option>
         </select>
-        <select id="riskFilter" aria-label="风险筛选">
-          <option value="all">全部风险</option>
-          <option value="low">低风险 (low)</option>
-          <option value="medium">中风险 (medium)</option>
-          <option value="high">高风险 (high)</option>
-          <option value="none">无风险标记</option>
+        <select id="riskFilter" aria-label="风险筛选" data-i18n-aria="filterRisk">
+          <option value="all" data-i18n="allRisks">全部风险</option>
+          <option value="low" data-i18n="riskLow">低风险 (low)</option>
+          <option value="medium" data-i18n="riskMedium">中风险 (medium)</option>
+          <option value="high" data-i18n="riskHigh">高风险 (high)</option>
+          <option value="none" data-i18n="noRisk">无风险标记</option>
         </select>
-        <select id="sortSelect" aria-label="排序方式">
-          <option value="size:desc">体积 ↓</option>
-          <option value="size:asc">体积 ↑</option>
-          <option value="risk:desc">风险 ↓</option>
-          <option value="path:asc">路径 A→Z</option>
+        <select id="sortSelect" aria-label="排序方式" data-i18n-aria="sortBy">
+          <option value="size:desc" data-i18n="sortSizeDesc">体积 ↓</option>
+          <option value="size:asc" data-i18n="sortSizeAsc">体积 ↑</option>
+          <option value="risk:desc" data-i18n="sortRiskDesc">风险 ↓</option>
+          <option value="path:asc" data-i18n="sortPathAsc">路径 A→Z</option>
         </select>
       </div>
       <div class="actions">
-        <button class="btn btn-ghost" id="btnSelectRecommended" title="勾选当前筛选中的 delete + low 且未受保护的文件">勾选推荐项</button>
-        <button class="btn btn-ghost" id="btnClearSelection">清空选择</button>
-        <button class="btn btn-danger" id="btnPreviewDelete" disabled>预览待删除 (0)</button>
+        <button class="btn btn-ghost" id="btnSelectRecommended" title="勾选当前筛选中的 delete + low 且未受保护的文件" data-i18n="selectRecommended" data-i18n-title="selectRecommendedTitle">勾选推荐项</button>
+        <button class="btn btn-ghost" id="btnClearSelection" data-i18n="clearSelection">清空选择</button>
+        <button class="btn btn-danger" id="btnPreviewDelete" disabled data-i18n="previewDelete">预览待删除 (0)</button>
       </div>
     </section>
 
@@ -90,18 +90,18 @@
       <table>
         <thead>
           <tr>
-            <th class="col-check"><input type="checkbox" id="checkAllVisible" title="全选当前列表可勾选项" /></th>
-            <th class="col-type">类型</th>
-            <th>文件 / 文件夹路径</th>
-            <th class="col-size">大小</th>
-            <th class="col-advice">AI 建议</th>
-            <th class="col-risk">风险</th>
-            <th class="col-reason">说明</th>
-            <th class="col-ops">操作</th>
+            <th class="col-check"><input type="checkbox" id="checkAllVisible" title="全选当前列表可勾选项" data-i18n-title="selectAllTitle" /></th>
+            <th class="col-type" data-i18n="columnType">类型</th>
+            <th data-i18n="columnPath">文件 / 文件夹路径</th>
+            <th class="col-size" data-i18n="columnSize">大小</th>
+            <th class="col-advice" data-i18n="columnAdvice">AI 建议</th>
+            <th class="col-risk" data-i18n="columnRisk">风险</th>
+            <th class="col-reason" data-i18n="columnReason">说明</th>
+            <th class="col-ops" data-i18n="columnActions">操作</th>
           </tr>
         </thead>
         <tbody id="itemsBody">
-          <tr><td colspan="8" class="empty-cell">加载中...</td></tr>
+          <tr><td colspan="8" class="empty-cell" data-i18n="loading">加载中...</td></tr>
         </tbody>
       </table>
     </main>
@@ -109,17 +109,17 @@
 
   <!-- AI Explain Drawer -->
   <div class="drawer-backdrop hidden" id="explainBackdrop"></div>
-  <aside class="drawer hidden" id="explainDrawer" aria-label="AI 文件用途说明">
+  <aside class="drawer hidden" id="explainDrawer" aria-label="AI 文件用途说明" data-i18n-aria="explainTitle">
     <div class="drawer-header">
-      <h2>AI 文件用途说明</h2>
-      <button class="icon-btn" id="btnCloseExplain" aria-label="关闭">×</button>
+      <h2 data-i18n="explainTitle">AI 文件用途说明</h2>
+      <button class="icon-btn" id="btnCloseExplain" aria-label="关闭" data-i18n-aria="close">×</button>
     </div>
     <div class="drawer-body" id="explainBody">
-      <p class="muted">点击列表中任意项的「AI 说明」按钮即可查看用途分析。</p>
+      <p class="muted" data-i18n="explainHint">点击列表中任意项的「AI 说明」按钮即可查看用途分析。</p>
     </div>
     <div class="drawer-footer">
-      <span class="muted small" id="explainCacheHint">结果仅缓存在内存，不修改 advice.json</span>
-      <button class="btn btn-ghost" id="btnRefreshExplain">重新分析</button>
+      <span class="muted small" id="explainCacheHint" data-i18n="explainCacheHint">结果仅缓存在内存，不修改 advice.json</span>
+      <button class="btn btn-ghost" id="btnRefreshExplain" data-i18n="reanalyze">重新分析</button>
     </div>
   </aside>
 
@@ -128,14 +128,14 @@
     <div class="modal modal-lg">
       <div class="modal-header">
         <div>
-          <h2>文件夹内容预览</h2>
+          <h2 data-i18n="folderPreviewTitle">文件夹内容预览</h2>
           <p class="mono small muted" id="folderModalPath"></p>
         </div>
         <button class="icon-btn" id="btnCloseFolderModal">×</button>
       </div>
       <div class="modal-body" id="folderModalBody"></div>
       <div class="modal-footer">
-        <button class="btn btn-ghost" id="btnFolderModalDone">关闭</button>
+        <button class="btn btn-ghost" id="btnFolderModalDone" data-i18n="close">关闭</button>
       </div>
     </div>
   </div>
@@ -145,8 +145,8 @@
     <div class="modal modal-xl">
       <div class="modal-header">
         <div>
-          <h2>删除前预览与预检</h2>
-          <p class="small muted">已按「先文件、后文件夹」排序；非空文件夹会展开展示内部文件且自动跳过删除。</p>
+          <h2 data-i18n="previewTitle">删除前预览与预检</h2>
+          <p class="small muted" data-i18n="previewDescription">已按「先文件、后文件夹」排序；非空文件夹会展开展示内部文件且自动跳过删除。</p>
         </div>
         <button class="icon-btn" id="btnClosePreview">×</button>
       </div>
@@ -155,8 +155,8 @@
         <div class="preview-list" id="previewList"></div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-ghost" id="btnCancelPreview">返回修改</button>
-        <button class="btn btn-danger" id="btnProceedConfirm">继续删除…</button>
+        <button class="btn btn-ghost" id="btnCancelPreview" data-i18n="back">返回修改</button>
+        <button class="btn btn-danger" id="btnProceedConfirm" data-i18n="continueDelete">继续删除…</button>
       </div>
     </div>
   </div>
@@ -165,23 +165,23 @@
   <div class="modal-backdrop hidden" id="confirmModal">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h2>二次确认：永久删除</h2>
+        <h2 data-i18n="confirmTitle">二次确认：永久删除</h2>
         <button class="icon-btn" id="btnCloseConfirm">×</button>
       </div>
       <div class="modal-body">
         <div class="warning-box">
-          <strong>警告：</strong>此操作直接调用 <code>os.Remove</code> <strong>永久删除</strong>，不会进入系统回收站，删除后无法恢复。
+          <strong data-i18n="warning">警告：</strong><span data-i18n="permanentWarning">此操作直接调用 </span><code>os.Remove</code> <strong data-i18n="permanent">永久删除</strong><span data-i18n="permanentWarningEnd">，不会进入系统回收站，删除后无法恢复。</span>
         </div>
         <p id="confirmSummaryText" class="confirm-text"></p>
         <label class="checkbox-card hidden" id="highRiskConfirmWrap">
           <input type="checkbox" id="highRiskCheckbox" />
-          <span>所选内容包含 <strong>高风险 (high)</strong> 或 <strong>建议保留 (keep)</strong> 的项目，我已确认需要永久删除这些项。</span>
+          <span data-i18n="highRiskConfirmation">所选内容包含 <strong>高风险 (high)</strong> 或 <strong>建议保留 (keep)</strong> 的项目，我已确认需要永久删除这些项。</span>
         </label>
         <p class="small muted" id="confirmSkipNote"></p>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-ghost" id="btnCancelConfirm">取消</button>
-        <button class="btn btn-danger" id="btnExecuteDelete">确认永久删除</button>
+        <button class="btn btn-ghost" id="btnCancelConfirm" data-i18n="cancel">取消</button>
+        <button class="btn btn-danger" id="btnExecuteDelete" data-i18n="confirmPermanentDelete">确认永久删除</button>
       </div>
     </div>
   </div>
@@ -190,7 +190,7 @@
   <div class="modal-backdrop hidden" id="resultModal">
     <div class="modal modal-lg">
       <div class="modal-header">
-        <h2>删除执行结果</h2>
+        <h2 data-i18n="resultTitle">删除执行结果</h2>
         <button class="icon-btn" id="btnCloseResult">×</button>
       </div>
       <div class="modal-body">
@@ -199,7 +199,7 @@
         <div class="result-list" id="resultList"></div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-primary" id="btnDoneResult">完成</button>
+        <button class="btn btn-primary" id="btnDoneResult" data-i18n="done">完成</button>
       </div>
     </div>
   </div>
